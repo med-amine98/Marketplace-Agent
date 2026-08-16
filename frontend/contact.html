@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Répertoire des Équipes IA</title>
+<meta name="description" content="Une question sur les équipes d'agents IA, un abonnement ou un projet sur-mesure ? Contactez-nous.">
+<link rel="canonical" href="https://votre-domaine.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Répertoire des Équipes IA">
+<meta property="og:description" content="Une question sur les équipes d'agents IA, un abonnement ou un projet sur-mesure ? Contactez-nous.">
+<meta property="og:url" content="https://votre-domaine.com/contact.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contact — Répertoire des Équipes IA">
+<meta name="twitter:description" content="Une question sur les équipes d'agents IA, un abonnement ou un projet sur-mesure ? Contactez-nous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="wrap" style="padding:64px 28px;">
+    <div class="form-card" style="max-width:560px;">
+      <h1>Contactez-nous</h1>
+      <p class="sub">Une question sur une équipe, un abonnement ou un partenariat ? Écrivez-nous.</p>
+
+      <div id="formMsg" class="form-msg"></div>
+
+      <form id="contactForm">
+        <div class="field">
+          <label for="name">Nom</label>
+          <input type="text" id="name" required placeholder="Votre nom">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="vous@entreprise.com">
+        </div>
+        <div class="field">
+          <label for="subject">Sujet</label>
+          <input type="text" id="subject" placeholder="Objet de votre message">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" required placeholder="Votre message…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="/assets/app.js"></script>
+<script>
+renderNavbar('contact');
+
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('formMsg');
+  const btn = document.getElementById('submitBtn');
+  msg.className = 'form-msg';
+  msg.textContent = '';
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  btn.disabled = true;
+  btn.textContent = 'Envoi…';
+
+  try {
+    const data = await apiFetch('/api/contact', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, subject, message })
+    });
+    msg.className = 'form-msg success';
+    msg.textContent = data.message || 'Message envoyé, merci !';
+    document.getElementById('contactForm').reset();
+  } catch (err) {
+    msg.className = 'form-msg error';
+    msg.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Envoyer le message';
+  }
+});
+</script>
+</body>
+</html>

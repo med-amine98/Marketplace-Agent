@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarifs & Paiement — Répertoire des Équipes IA</title>
+<meta name="description" content="Comparez les offres Starter, Pro et Entreprise du Répertoire des Équipes IA et choisissez l'abonnement adapté à votre volume.">
+<link rel="canonical" href="https://votre-domaine.com/paiement.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tarifs & Paiement — Répertoire des Équipes IA">
+<meta property="og:description" content="Comparez les offres Starter, Pro et Entreprise du Répertoire des Équipes IA et choisissez l'abonnement adapté à votre volume.">
+<meta property="og:url" content="https://votre-domaine.com/paiement.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tarifs & Paiement — Répertoire des Équipes IA">
+<meta name="twitter:description" content="Comparez les offres Starter, Pro et Entreprise du Répertoire des Équipes IA et choisissez l'abonnement adapté à votre volume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="wrap" style="padding-top:56px;">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">Tarifs</div>
+      <h1 style="font-size:clamp(28px,4vw,42px);">Choisissez votre abonnement</h1>
+      <p>Paiement sécurisé par Stripe. Vous pouvez annuler à tout moment.</p>
+    </div>
+
+    <div id="statusBanner"></div>
+
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <h3>Starter</h3>
+        <p style="font-size:13px;">Pour découvrir une équipe à la fois.</p>
+        <div class="plan-price">29€<span>/mois</span></div>
+        <ul class="plan-features">
+          <li>Accès à 1 équipe</li>
+          <li>500 messages agent / mois</li>
+          <li>Support par email</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" onclick="startCheckout('starter', this)">Choisir Starter</button>
+      </div>
+
+      <div class="plan-card featured">
+        <h3>Pro</h3>
+        <p style="font-size:13px;">Pour les équipes qui déploient plusieurs agents.</p>
+        <div class="plan-price">99€<span>/mois</span></div>
+        <ul class="plan-features">
+          <li>Accès à toutes les équipes</li>
+          <li>5 000 messages agent / mois</li>
+          <li>Support prioritaire</li>
+          <li>Historique des conversations</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="startCheckout('pro', this)">Choisir Pro</button>
+      </div>
+
+      <div class="plan-card">
+        <h3>Entreprise</h3>
+        <p style="font-size:13px;">Pour un déploiement à grande échelle.</p>
+        <div class="plan-price">299€<span>/mois</span></div>
+        <ul class="plan-features">
+          <li>Accès illimité à toutes les équipes</li>
+          <li>Messages illimités</li>
+          <li>Support dédié 24/7</li>
+          <li>SLA & facturation entreprise</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" onclick="startCheckout('entreprise', this)">Choisir Entreprise</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="/assets/app.js"></script>
+<script>
+
+renderNavbar('paiement');
+
+// Capture team code from URL if present
+const urlParams = new URLSearchParams(window.location.search);
+const selectedTeam = urlParams.get('team');
+
+function showBanner(kind, text){
+  const el = document.getElementById('statusBanner');
+  el.innerHTML = `<div class="form-msg ${kind}" style="display:block;max-width:640px;margin:0 auto 30px;">${text}</div>`;
+}
+
+async function startCheckout(plan, btn){
+  if (!Auth.isLoggedIn()){
+    window.location.href = `/login.html?redirect=/paiement.html`;
+    return;
+  }
+
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Redirection vers Stripe…';
+
+  try {
+    const requestBody = { plan };
+    if (selectedTeam) requestBody.team = selectedTeam;
+    const data = await apiFetch('/api/payment/create-checkout-session', {
+      method: 'POST',
+      body: JSON.stringify(requestBody)
+    });
+    // Store selected team for post‑payment redirect
+if (selectedTeam) {
+  localStorage.setItem('selectedTeam', selectedTeam);
+}
+
+// Existing redirect to Stripe
+window.location.href = data.url;
+  } catch (err) {
+    showBanner('error', 'Impossible de démarrer le paiement : ' + err.message);
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+}
+
+// Gère le retour depuis Stripe Checkout (success_url / cancel_url)
+(async function handleReturn(){
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get('status');
+  const sessionId = params.get('session_id');
+
+if (status === 'annule'){
+    showBanner('error', 'Paiement annulé. Vous pouvez réessayer quand vous voulez.');
+  } else if (status === 'succes' && sessionId){
+    try {
+      const res = await apiFetch(`/api/payment/session/${encodeURIComponent(sessionId)}`);
+      if (res.status === 'paid'){
+        showBanner('success', `Paiement confirmé — abonnement "${res.plan}" activé. Merci !`);
+        const fromCart = localStorage.getItem('checkoutFromCart');
+        localStorage.removeItem('checkoutFromCart');
+        const teams = res.teams || [];
+        if (fromCart) Cart.clear();
+
+        const selectedTeam = localStorage.getItem('selectedTeam') || res.team;
+        localStorage.removeItem('selectedTeam');
+
+        if (teams.length > 1 || (fromCart && teams.length !== 1)){
+          window.location.href = `/profil.html`;
+          return;
+        }
+        if (selectedTeam) {
+          window.location.href = `/team_success_${selectedTeam.toLowerCase()}.html`;
+          return;
+        }
+        window.location.href = `/profil.html`;
+        return;
+      } else {
+        showBanner('error', `Statut du paiement : ${res.status}.`);
+      }
+    } catch (err) {
+      showBanner('error', 'Paiement effectué, mais impossible de vérifier le statut : ' + err.message);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /profil.html
+Disallow: /panier.html
+Disallow: /equipes/ameliorer_*.html
+Disallow: /api/
+
+# Remplacez le domaine ci-dessous par le domaine réel une fois en production.
+Sitemap: https://votre-domaine.com/sitemap.xml

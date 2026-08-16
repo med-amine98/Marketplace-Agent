@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Répertoire des Équipes IA</title>
+<meta name="description" content="Parcourez les 12 équipes d'agents IA du répertoire, filtrez par domaine et ouvrez une fiche équipe pour tester un agent en direct.">
+<link rel="canonical" href="https://votre-domaine.com/repertoire.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Répertoire des Équipes IA">
+<meta property="og:description" content="Parcourez les 12 équipes d'agents IA du répertoire, filtrez par domaine et ouvrez une fiche équipe pour tester un agent en direct.">
+<meta property="og:url" content="https://votre-domaine.com/repertoire.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Répertoire des Équipes IA">
+<meta name="twitter:description" content="Parcourez les 12 équipes d'agents IA du répertoire, filtrez par domaine et ouvrez une fiche équipe pour tester un agent en direct.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="wrap" style="padding-top:48px;">
+    <div class="eyebrow">Répertoire — édition 2026</div>
+    <h1 style="font-size:clamp(28px,4vw,42px);max-width:760px;">Toutes les équipes d'agents IA</h1>
+    <p style="max-width:620px;margin-bottom:34px;">Parcourez les douze équipes, filtrez par domaine, puis ouvrez une fiche pour voir la chaîne d'agents en détail.</p>
+
+    <div class="controls">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search" type="text" placeholder="Rechercher une équipe ou un agent…" oninput="render()">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="/assets/app.js"></script>
+<script>
+renderNavbar('repertoire');
+
+const DOMAINS = {
+  toutes:"Toutes",
+  interne:"Opérations internes",
+  client:"Client & croissance",
+  reglemente:"Secteurs réglementés",
+  logistique:"Logistique"
+};
+
+let TEAMS = [];
+let activeDomain = "toutes";
+
+function renderChips(){
+  const el = document.getElementById('chips');
+  el.innerHTML = Object.entries(DOMAINS).map(([key,label])=>
+    `<div class="chip ${activeDomain===key?'active':''}" onclick="setDomain('${key}')">${label}</div>`
+  ).join('');
+}
+
+function setDomain(key){ activeDomain = key; render(); }
+
+function render(){
+  renderChips();
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const filtered = TEAMS.filter(t=>{
+    const matchesDomain = activeDomain==='toutes' || t.domain===activeDomain;
+    const haystack = (t.name+' '+t.desc+' '+t.agents.map(a=>a.name).join(' ')).toLowerCase();
+    const matchesSearch = !q || haystack.includes(q);
+    return matchesDomain && matchesSearch;
+  });
+
+  const grid = document.getElementById('grid');
+  if (TEAMS.length === 0){
+    grid.innerHTML = `<div class="empty">Impossible de charger le catalogue. Vérifie que le backend tourne.</div>`;
+  } else if (filtered.length===0){
+    grid.innerHTML = `<div class="empty">Aucun dossier ne correspond à cette recherche.</div>`;
+  } else {
+    grid.innerHTML = filtered.map(t => `
+      <a class="card" href="/equipes/${t.code.toLowerCase()}.html">
+        <div class="card-top">
+          <div class="icon-code">
+            <div class="icon">${t.icon}</div>
+            <div class="code">${t.code}</div>
+          </div>
+          <div class="count-badge">${t.agents.length} agents</div>
+        </div>
+        <h3>${t.name}</h3>
+        <p>${t.desc}</p>
+      </a>`
+    ).join('');
+  }
+}
+
+async function loadCatalog(){
+  try {
+    TEAMS = await apiFetch('/api/teams');
+  } catch(e){
+    console.error(e);
+    TEAMS = [];
+  }
+  render();
+}
+
+loadCatalog();
+</script>
+</body>
+</html>

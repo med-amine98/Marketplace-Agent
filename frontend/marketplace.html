@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Répertoire des Équipes IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1320;
+    --surface:#161B2C;
+    --surface-2:#1E2438;
+    --accent:#E8A33D;
+    --accent-soft:rgba(232,163,61,0.14);
+    --secondary:#5B8C7B;
+    --secondary-soft:rgba(91,140,123,0.16);
+    --text:#EDEEF2;
+    --text-muted:#8B92A8;
+    --border:rgba(255,255,255,0.08);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 28px 100px;}
+
+  /* HERO */
+  .hero{position:relative;padding-bottom:48px;border-bottom:1px solid var(--border);margin-bottom:48px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);}
+  h1{font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:clamp(34px,5.5vw,58px);line-height:1.03;margin:0 0 22px;letter-spacing:-.01em;}
+  h1 span{color:var(--accent);}
+  .hero p{max-width:620px;color:var(--text-muted);font-size:16.5px;line-height:1.65;margin:0 0 30px;}
+  .stat-row{display:flex;gap:36px;flex-wrap:wrap;}
+  .stat b{font-family:'Archivo Expanded',sans-serif;font-size:26px;display:block;color:var(--text);}
+  .stat span{font-size:12.5px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;}
+
+  /* CONNECTION BOX */
+  .conn-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .conn-box label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;}
+  .conn-box input{flex:1;min-width:220px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;outline:none;}
+  .conn-box input:focus{border-color:var(--accent);}
+  .conn-status{font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:5px 10px;border-radius:999px;white-space:nowrap;}
+  .conn-status.ok{background:var(--secondary-soft);color:var(--secondary);}
+  .conn-status.ko{background:rgba(220,90,90,0.14);color:#e08a8a;}
+  .conn-status.pending{background:var(--surface-2);color:var(--text-muted);}
+
+  /* CONTROLS */
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:34px;}
+  .search-box{position:relative;flex:1;min-width:240px;max-width:420px;}
+  .search-box input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px 12px 40px;color:var(--text);font-family:'Inter',sans-serif;font-size:14.5px;outline:none;transition:border-color .15s;}
+  .search-box input:focus{border-color:var(--accent);}
+  .search-box input::placeholder{color:var(--text-muted);}
+  .search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--text-muted);}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .chip:hover{border-color:var(--accent);color:var(--text);}
+  .chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0;overflow:hidden;transition:border-color .18s, transform .18s;}
+  .card:hover{border-color:rgba(232,163,61,0.35);}
+  .card-head{padding:22px 22px 18px;cursor:pointer;}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+  .icon-code{display:flex;align-items:center;gap:10px;}
+  .icon{font-size:22px;width:40px;height:40px;background:var(--surface-2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .code{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-muted);letter-spacing:.06em;}
+  .count-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--secondary);background:var(--secondary-soft);padding:4px 9px;border-radius:6px;white-space:nowrap;height:fit-content;}
+  .card h3{font-family:'Archivo Expanded',sans-serif;font-size:19px;margin:0 0 9px;font-weight:700;letter-spacing:-.01em;}
+  .card p{font-size:13.6px;line-height:1.55;color:var(--text-muted);margin:0;}
+  .toggle-row{display:flex;align-items:center;gap:7px;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--accent);letter-spacing:.03em;}
+  .toggle-row svg{width:11px;height:11px;stroke:var(--accent);transition:transform .2s;}
+  .card.open .toggle-row svg{transform:rotate(180deg);}
+
+  .chain{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .card.open .chain{max-height:2400px;}
+  .chain-inner{padding:4px 22px 24px;border-top:1px solid var(--border);margin-top:2px;}
+  .chain-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin:16px 0 14px;}
+  .pipeline{list-style:none;margin:0;padding:0;}
+  .pipeline li{position:relative;padding-bottom:16px;}
+  .pipeline li:last-child{padding-bottom:0;}
+  .row-top{display:flex;align-items:center;gap:12px;}
+  .num{width:23px;height:23px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--accent);flex-shrink:0;}
+  .agent-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;}
+  .agent-name-row span:first-child{font-size:13.6px;color:var(--text);}
+  .agent-code{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:5px;}
+  .test-toggle{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:4px 9px;cursor:pointer;}
+  .test-toggle:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* TEST PANEL (calls the backend, never the prompt directly) */
+  .test-panel{display:none;margin:10px 0 0 35px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .test-panel.open{display:block;}
+  .test-panel textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:8px 10px;resize:vertical;min-height:54px;outline:none;}
+  .test-panel textarea:focus{border-color:var(--accent);}
+  .test-panel .row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;}
+  .send-btn{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:6px 14px;cursor:pointer;}
+  .send-btn:disabled{opacity:.5;cursor:default;}
+  .test-reply{margin-top:10px;font-size:13px;line-height:1.55;color:var(--text);white-space:pre-wrap;border-top:1px solid var(--border);padding-top:10px;}
+  .test-reply.error{color:#e08a8a;}
+
+  .team-test{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:18px;}
+  .team-test-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+  .team-test-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--secondary);letter-spacing:.08em;text-transform:uppercase;}
+
+  .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;font-size:13px;}
+
+  footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--border);color:var(--text-muted);font-size:12.5px;font-family:'IBM Plex Mono',monospace;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:560px){
+    .wrap{padding:40px 18px 70px;}
+    .stat-row{gap:24px;}
+    .test-panel, .agent-code{margin-left:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Répertoire — édition 2026</div>
+    <h1>Une équipe d'agents IA<br><span>pour chaque fonction</span> de l'entreprise.</h1>
+    <p>Douze dossiers, douze équipes. Chaque équipe est une chaîne d'agents spécialisés qui se relaient sur une même mission.</p>
+    <div class="stat-row">
+      <div class="stat"><b id="statTeams">–</b><span>ÉQUIPES</span></div>
+      <div class="stat"><b id="statAgents">–</b><span>AGENTS</span></div>
+      <div class="stat"><b>4</b><span>DOMAINES</span></div>
+    </div>
+  </div>
+
+  <div class="conn-box">
+    <label for="apiBase">URL du backend</label>
+    <input id="apiBase" type="text" value="http://localhost:3000" oninput="onApiBaseChange()">
+    <span id="connStatus" class="conn-status pending">non testé</span>
+  </div>
+
+  <div class="controls">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search" type="text" placeholder="Rechercher une équipe ou un agent…" oninput="render()">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span>RÉPERTOIRE D'AGENTS IA</span>
+    <span id="footcount">– dossiers affichés</span>
+  </footer>
+</div>
+
+<script>
+// Ce frontend ne contient AUCUN prompt système et AUCUNE clé API.
+// Il récupère le catalogue (codes + noms) depuis le backend, et lui délègue
+// tous les appels à Gemini via /api/agents/:code/chat et /api/teams/:code/chat.
+
+const DOMAINS = {
+  toutes:"Toutes",
+  interne:"Opérations internes",
+  client:"Client & croissance",
+  reglemente:"Secteurs réglementés",
+  logistique:"Logistique"
+};
+
+let TEAMS = [];
+let activeDomain = "toutes";
+let openCards = new Set();
+let openTests = new Set(); // clé = "agent:CODE" ou "team:CODE"
+
+function apiBase(){
+  return document.getElementById('apiBase').value.trim().replace(/\/$/, '');
+}
+
+function onApiBaseChange(){
+  localStorage && localStorage.setItem && (()=>{})(); // no-op (pas de stockage navigateur utilisé)
+  loadCatalog();
+}
+
+async function setConnStatus(state){
+  const el = document.getElementById('connStatus');
+  el.className = 'conn-status ' + state;
+  el.textContent = state === 'ok' ? 'connecté' : state === 'ko' ? 'injoignable' : 'chargement…';
+}
+
+async function loadCatalog(){
+  setConnStatus('pending');
+  try{
+    const res = await fetch(`${apiBase()}/api/teams`);
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    TEAMS = await res.json();
+    setConnStatus('ok');
+  }catch(e){
+    console.error(e);
+    TEAMS = [];
+    setConnStatus('ko');
+  }
+  const totalAgents = TEAMS.reduce((n,t)=> n + t.agents.length, 0);
+  document.getElementById('statTeams').textContent = TEAMS.length || '–';
+  document.getElementById('statAgents').textContent = totalAgents || '–';
+  render();
+}
+
+function renderChips(){
+  const el = document.getElementById('chips');
+  el.innerHTML = Object.entries(DOMAINS).map(([key,label])=>
+    `<div class="chip ${activeDomain===key?'active':''}" onclick="setDomain('${key}')">${label}</div>`
+  ).join('');
+}
+
+function setDomain(key){ activeDomain = key; render(); }
+
+function toggleCard(code){
+  if(openCards.has(code)) openCards.delete(code); else openCards.add(code);
+  render();
+}
+
+function toggleTest(evt, key){
+  evt.stopPropagation();
+  if(openTests.has(key)) openTests.delete(key); else openTests.add(key);
+  render();
+}
+
+async function sendChat(evt, kind, code){
+  evt.stopPropagation();
+  const key = `${kind}:${code}`;
+  const wrap = document.getElementById(`panel-${kind}-${code}`);
+  const textarea = wrap.querySelector('textarea');
+  const btn = wrap.querySelector('.send-btn');
+  const replyBox = wrap.querySelector('.test-reply');
+  const message = textarea.value.trim();
+  if(!message) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Envoi…';
+  replyBox.classList.remove('error');
+  replyBox.textContent = '';
+
+  try{
+    const path = kind === 'agent' ? `/api/agents/${code}/chat` : `/api/teams/${code}/chat`;
+    const res = await fetch(`${apiBase()}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    replyBox.textContent = data.reply;
+  }catch(e){
+    replyBox.classList.add('error');
+    replyBox.textContent = 'Erreur : ' + e.message;
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Envoyer';
+  }
+}
+
+function testPanel(kind, code){
+  const key = `${kind}:${code}`;
+  const open = openTests.has(key);
+  return `
+    <div id="panel-${kind}-${code}" class="test-panel ${open?'open':''}">
+      <textarea placeholder="Écris un message pour cet ${kind==='agent'?'agent':'orchestrateur'}…"></textarea>
+      <div class="row">
+        <button class="send-btn" onclick="sendChat(event,'${kind}','${code}')">Envoyer</button>
+      </div>
+      <div class="test-reply"></div>
+    </div>`;
+}
+
+function render(){
+  renderChips();
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const filtered = TEAMS.filter(t=>{
+    const matchesDomain = activeDomain==='toutes' || t.domain===activeDomain;
+    const haystack = (t.name+' '+t.desc+' '+t.agents.map(a=>a.name).join(' ')).toLowerCase();
+    const matchesSearch = !q || haystack.includes(q);
+    return matchesDomain && matchesSearch;
+  });
+
+  const grid = document.getElementById('grid');
+  if(TEAMS.length === 0){
+    grid.innerHTML = `<div class="empty">Impossible de charger le catalogue. Vérifie que le backend tourne et que l'URL ci-dessus est correcte.</div>`;
+  } else if(filtered.length===0){
+    grid.innerHTML = `<div class="empty">Aucun dossier ne correspond à cette recherche.</div>`;
+  } else {
+    grid.innerHTML = filtered.map(t=>{
+      const open = openCards.has(t.code);
+      return `
+      <div class="card ${open?'open':''}">
+        <div class="card-head" onclick="toggleCard('${t.code}')">
+          <div class="card-top">
+            <div class="icon-code">
+              <div class="icon">${t.icon}</div>
+              <div class="code">${t.code}</div>
+            </div>
+            <div class="count-badge">${t.agents.length} agents</div>
+          </div>
+          <h3>${t.name}</h3>
+          <p>${t.desc}</p>
+          <div class="toggle-row">
+            VOIR LA CHAÎNE D'AGENTS
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="chain">
+          <div class="chain-inner">
+            <div class="team-test">
+              <div class="team-test-head">
+                <span class="team-test-label">Orchestrateur — ${t.code}</span>
+                <button class="test-toggle" onclick="toggleTest(event,'team:${t.code}')">Tester</button>
+              </div>
+              ${testPanel('team', t.code)}
+            </div>
+            <div class="chain-label">Séquence de la mission</div>
+            <ul class="pipeline">
+              ${t.agents.map((a,i)=>`
+                <li>
+                  <div class="row-top">
+                    <div class="num">${String(i+1).padStart(2,'0')}</div>
+                    <div class="agent-name-row">
+                      <span>${a.name}</span>
+                      <span class="agent-code">${a.code}</span>
+                    </div>
+                    <button class="test-toggle" onclick="toggleTest(event,'agent:${a.code}')">Tester</button>
+                  </div>
+                  ${testPanel('agent', a.code)}
+                </li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('footcount').textContent = `${filtered.length} dossier${filtered.length>1?'s':''} affiché${filtered.length>1?'s':''}`;
+}
+
+loadCatalog();
+</script>
+</body>
+</html>

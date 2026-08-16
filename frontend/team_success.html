@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0066ff;
+      --bg: #f0f4ff;
+      --card-bg: rgba(255,255,255,0.85);
+      --radius: 12px;
+    }
+    body {
+      margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;
+      font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #e0f0ff, #cfe0ff);
+    }
+    .card {
+      background: var(--card-bg); border-radius: var(--radius); padding:2.5rem; width: 340px;
+      text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.1); backdrop-filter: blur(8px);
+      animation: fadeIn 0.6s ease-out;
+    }
+    h1 { color: var(--primary); margin:0 0 0.5rem; font-family: 'Roboto Slab', serif; font-size:1.6rem; }
+    p { margin:0.5rem 0; line-height:1.4; color:#333; }
+    .btn {
+      display:inline-block;margin-top:1.5rem;padding:0.75rem 1.5rem;background: var(--primary);
+      color:#fff;border:none;border-radius:6px;text-decoration:none;font-weight:600;transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    @keyframes fadeIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+  </style>
+</head>
+<body>
+  <div class="card" id="content">
+    <h1>✅ Paiement accepté !</h1>
+    <p id="message">Merci d'avoir souscrit à l'équipe <strong id="teamName"></strong>.</p>
+    <p>Vous pouvez dès maintenant accéder à votre espace équipe.</p>
+    <a class="btn" id="teamLink" href="#">Aller à l'équipe</a>
+  </div>
+  <script>
+    // Helper to fetch and render a team (same logic as equipe.html)
+    async function renderTeam(team) {
+      document.title = `${team.name} — Répertoire d'équipes IA`;
+      const html = `
+        <div class="card">
+          <div class="team-header" style="display:flex;align-items:center;gap:1rem;">
+            <div class="icon" style="font-size:2rem;">${team.icon}</div>
+            <div>
+              <div class="code" style="font-weight:bold;">${team.code}</div>
+              <h2 style="margin:0;">${team.name}</h2>
+            </div>
+          </div>
+          <p>${team.desc}</p>
+        </div>
+        <div class="card">
+          <h3>Chaîne d'agents (${team.agents.length})</h3>
+          <ul style="list-style:none;padding:0;">
+            ${team.agents.map((a,i)=>`
+              <li style="margin-bottom:0.5rem;">
+                <strong>${String(i+1).padStart(2,'0')} – ${a.name}</strong> (<code>${a.code}</code>)
+              </li>`).join('')}
+          </ul>
+          <a href="/equipe.html?code=${encodeURIComponent(team.code)}" class="btn-primary">Voir la page équipe complète</a>
+        </div>
+      `;
+      document.getElementById('content').innerHTML = html;
+    }
+
+    async function load() {
+      const params = new URLSearchParams(window.location.search);
+      const rawTeam = params.get('team');
+      const code = rawTeam && rawTeam !== 'undefined' ? rawTeam : null;
+      if (!code) {
+        document.getElementById('content').innerHTML = `<p>Aucun paramètre d'équipe fourni ou valeur invalide.</p>`;
+        return;
+      }
+      try {
+        const team = await apiFetch(`/api/teams/${encodeURIComponent(code)}`);
+        renderTeam(team);
+      } catch (e) {
+        document.getElementById('content').innerHTML = `<p>Équipe introuvable ou backend injoignable.</p>`;
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

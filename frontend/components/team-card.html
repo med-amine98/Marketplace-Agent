@@ -1,0 +1,19 @@
+<div class="team-card">
+  <div class="team-header">
+    <div class="icon">${icon}</div>
+    <div class="team-info">
+      <div class="code">${code}</div>
+      <h1>${name}</h1>
+      <p class="desc">${desc}</p>
+    </div>
+  </div>
+  <div class="team-orchestrator">
+    <h3>Orchestrateur de l'équipe</h3>
+    <p>Coordonne les ${agentsCount} agents ci-dessous sur une mission de bout en bout.</p>
+    ${orchestratorPanel}
+  </div>
+  <h3>Chaîne d'agents (${agentsCount})</h3>
+  <ul class="pipeline">
+    ${agentsList}
+  </ul>
+</div>

@@ -1,0 +1,717 @@
+{
+  "ASR-08": {
+    "heroText": "Optimisez les opérations d'assurance avec des suggestions ciblées pour chaque agent. Digitalisation des contrats, sinistres, évaluation des risques et support client.",
+    "impCards": [
+      {
+        "icon": "🌍",
+        "title": "Modèles multilingues",
+        "desc": "Enrichir les modèles acoustiques avec des jeux de données multilingues."
+      },
+      {
+        "icon": "🔊",
+        "title": "Prétraitement du bruit",
+        "desc": "Intégrer un prétraitement pour améliorer la précision en environnement bruyant."
+      },
+      {
+        "icon": "📊",
+        "title": "Métriques WER en temps réel",
+        "desc": "Déployer des métriques de taux d'erreur (WER) pour un suivi continu."
+      },
+      {
+        "icon": "✍️",
+        "title": "Transcription ponctuée",
+        "desc": "Ajouter un module de transcription avec ponctuation automatique."
+      },
+      {
+        "icon": "🔔",
+        "title": "Alertes Slack",
+        "desc": "Mettre en place des alertes Slack pour les baisses de qualité."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Claims Assistant",
+        "code": "ASR-08-01",
+        "icon": "📋"
+      },
+      {
+        "num": "02",
+        "name": "Insurance Advisor",
+        "code": "ASR-08-02",
+        "icon": "💼"
+      },
+      {
+        "num": "03",
+        "name": "Underwriting Assistant",
+        "code": "ASR-08-03",
+        "icon": "📊"
+      },
+      {
+        "num": "04",
+        "name": "Risk Assessment Agent",
+        "code": "ASR-08-04",
+        "icon": "🔍"
+      },
+      {
+        "num": "05",
+        "name": "Customer Support Agent",
+        "code": "ASR-08-05",
+        "icon": "💬"
+      }
+    ]
+  },
+  "BNQ-09": {
+    "heroText": "Modernisez les services bancaires avec des suggestions ciblées pour chaque agent. Accompagnement client, analyse de crédit, conformité et assistance aux conseillers.",
+    "impCards": [
+      {
+        "icon": "🤖",
+        "title": "Chatbot intelligent",
+        "desc": "Améliorer le NLP pour comprendre les demandes complexes des clients bancaires."
+      },
+      {
+        "icon": "📊",
+        "title": "Scoring de crédit",
+        "desc": "Intégrer des modèles ML pour une évaluation plus précise des risques."
+      },
+      {
+        "icon": "🪪",
+        "title": "KYC automatisé",
+        "desc": "OCR et validation d'identité pour un onboarding client plus rapide."
+      },
+      {
+        "icon": "⚖️",
+        "title": "Conformité proactive",
+        "desc": "Détecter automatiquement les transactions suspectes et les alertes réglementaires."
+      },
+      {
+        "icon": "🔔",
+        "title": "Alertes personnalisées",
+        "desc": "Notifier les conseillers bancaires des opportunités et des risques."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Banking Assistant",
+        "code": "BNQ-09-01",
+        "icon": "🤖"
+      },
+      {
+        "num": "02",
+        "name": "Loan Advisor",
+        "code": "BNQ-09-02",
+        "icon": "📊"
+      },
+      {
+        "num": "03",
+        "name": "KYC Assistant",
+        "code": "BNQ-09-03",
+        "icon": "🪪"
+      },
+      {
+        "num": "04",
+        "name": "Compliance Assistant",
+        "code": "BNQ-09-04",
+        "icon": "⚖️"
+      },
+      {
+        "num": "05",
+        "name": "Customer Support",
+        "code": "BNQ-09-05",
+        "icon": "💬"
+      }
+    ]
+  },
+  "CSM-04": {
+    "heroText": "Optimisez la satisfaction client avec des suggestions ciblées pour chaque agent. Assistance rapide, routage intelligent, base de connaissances et analyse de la satisfaction.",
+    "impCards": [
+      {
+        "icon": "🤖",
+        "title": "Réponses automatisées",
+        "desc": "Entraîner les modèles sur les tickets résolus pour générer des réponses précises."
+      },
+      {
+        "icon": "📚",
+        "title": "Base de connaissances enrichie",
+        "desc": "Indexer automatiquement les nouveaux articles et FAQs pour une recherche améliorée."
+      },
+      {
+        "icon": "🎯",
+        "title": "Routage intelligent",
+        "desc": "Affiner le routage des tickets avec un modèle de classification multicritères."
+      },
+      {
+        "icon": "📊",
+        "title": "Analyse de sentiment avancée",
+        "desc": "Détecter les signaux faibles de mécontentement avant qu'ils ne s'aggravent."
+      },
+      {
+        "icon": "🔔",
+        "title": "Alertes proactives",
+        "desc": "Notifier l'équipe en cas de pic de tickets ou de baisse de satisfaction."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Customer Support Agent",
+        "code": "CSM-04-01",
+        "icon": "💬"
+      },
+      {
+        "num": "02",
+        "name": "Knowledge Base Assistant",
+        "code": "CSM-04-02",
+        "icon": "📚"
+      },
+      {
+        "num": "03",
+        "name": "Ticket Routing Agent",
+        "code": "CSM-04-03",
+        "icon": "🎯"
+      },
+      {
+        "num": "04",
+        "name": "Satisfaction Analyst",
+        "code": "CSM-04-04",
+        "icon": "📊"
+      }
+    ]
+  },
+  "DEV-06": {
+    "heroText": "Recommandations d'optimisation, nouvelles fonctionnalités et meilleures pratiques pour votre équipe de développement IA.",
+    "impCards": [
+      {
+        "icon": "⚙️",
+        "title": "Automatisation des builds",
+        "desc": "Intégrez CI/CD pour générer automatiquement des artefacts."
+      },
+      {
+        "icon": "📊",
+        "title": "Analyse de la qualité du code",
+        "desc": "Utilisez SonarQube ou des linters avancés pour garantir la qualité."
+      },
+      {
+        "icon": "🧪",
+        "title": "Tests automatisés",
+        "desc": "Mettez en place des suites de tests unitaires et d'intégration."
+      },
+      {
+        "icon": "🌍",
+        "title": "Déploiement multi‑environnement",
+        "desc": "Facilitez le déploiement sur dev, staging et prod."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Product Manager",
+        "code": "DEV-06-01",
+        "icon": "📋"
+      },
+      {
+        "num": "02",
+        "name": "Software Engineer",
+        "code": "DEV-06-02",
+        "icon": "💻"
+      },
+      {
+        "num": "03",
+        "name": "Code Reviewer",
+        "code": "DEV-06-03",
+        "icon": "🔎"
+      },
+      {
+        "num": "04",
+        "name": "QA Tester",
+        "code": "DEV-06-04",
+        "icon": "🧪"
+      },
+      {
+        "num": "05",
+        "name": "DevOps Engineer",
+        "code": "DEV-06-05",
+        "icon": "🚀"
+      }
+    ]
+  },
+  "DTA-05": {
+    "heroText": "Optimisez la chaîne de traitement des données avec des suggestions ciblées pour chaque agent. De la préparation à la visualisation, accélérez les décisions stratégiques.",
+    "impCards": [
+      {
+        "icon": "🔄",
+        "title": "Pipeline de données optimisé",
+        "desc": "Automatiser les workflows ETL avec orchestration et monitoring avancé."
+      },
+      {
+        "icon": "⚡",
+        "title": "Optimisation SQL",
+        "desc": "Analyser et optimiser automatiquement les requêtes pour des performances accrues."
+      },
+      {
+        "icon": "📈",
+        "title": "Visualisations interactives",
+        "desc": "Générer automatiquement des dashboards adaptés aux besoins des métiers."
+      },
+      {
+        "icon": "🧠",
+        "title": "Analyse prédictive",
+        "desc": "Intégrer des modèles de machine learning pour anticiper les tendances."
+      },
+      {
+        "icon": "🔔",
+        "title": "Alertes data-driven",
+        "desc": "Notifier automatiquement les anomalies de données et les écarts."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Data Engineer",
+        "code": "DTA-05-01",
+        "icon": "🔄"
+      },
+      {
+        "num": "02",
+        "name": "SQL Assistant",
+        "code": "DTA-05-02",
+        "icon": "⚡"
+      },
+      {
+        "num": "03",
+        "name": "BI Analyst",
+        "code": "DTA-05-03",
+        "icon": "📈"
+      },
+      {
+        "num": "04",
+        "name": "Dashboard Builder",
+        "code": "DTA-05-04",
+        "icon": "📊"
+      }
+    ]
+  },
+  "FIN-03": {
+    "heroText": "Optimisez vos opérations financières avec des suggestions ciblées pour chaque agent. Du traitement des factures aux rapports financiers, améliorez la prise de décision.",
+    "impCards": [
+      {
+        "icon": "📄",
+        "title": "OCR intelligent",
+        "desc": "Améliorer la reconnaissance des factures avec des modèles OCR entraînés sur différents formats."
+      },
+      {
+        "icon": "📊",
+        "title": "Analyse prédictive",
+        "desc": "Intégrer des modèles de prévision pour anticiper les tendances financières."
+      },
+      {
+        "icon": "🎯",
+        "title": "Budgeting automatisé",
+        "desc": "Générer des budgets prévisionnels basés sur l'historique et les objectifs."
+      },
+      {
+        "icon": "📈",
+        "title": "Dashboards temps réel",
+        "desc": "Visualiser les indicateurs clés en temps réel avec des mises à jour automatiques."
+      },
+      {
+        "icon": "🔔",
+        "title": "Alertes financières",
+        "desc": "Notifier les écarts budgétaires et les anomalies de dépenses."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Invoice Processing",
+        "code": "FIN-03-01",
+        "icon": "📄"
+      },
+      {
+        "num": "02",
+        "name": "Financial Analyst",
+        "code": "FIN-03-02",
+        "icon": "📊"
+      },
+      {
+        "num": "03",
+        "name": "Budget Forecast",
+        "code": "FIN-03-03",
+        "icon": "🎯"
+      },
+      {
+        "num": "04",
+        "name": "Reporting Assistant",
+        "code": "FIN-03-04",
+        "icon": "📈"
+      }
+    ]
+  },
+  "JUR-07": {
+    "heroText": "Simplifiez les activités juridiques avec des suggestions ciblées pour chaque agent. Analyse de contrats, recherches réglementaires, conformité et génération de documents.",
+    "impCards": [
+      {
+        "icon": "📄",
+        "title": "Analyse contractuelle avancée",
+        "desc": "Détecter les clauses à risque avec un NLP juridique entraîné sur des milliers de contrats."
+      },
+      {
+        "icon": "🔍",
+        "title": "Recherche juridique intelligente",
+        "desc": "Indexer automatiquement les décisions de justice pour une recherche sémantique."
+      },
+      {
+        "icon": "⚖️",
+        "title": "Conformité automatisée",
+        "desc": "Scanner les processus métier pour détecter les non-conformités en temps réel."
+      },
+      {
+        "icon": "📝",
+        "title": "Génération de documents",
+        "desc": "Créer des contrats et des documents juridiques personnalisés avec des modèles."
+      },
+      {
+        "icon": "🔔",
+        "title": "Alertes réglementaires",
+        "desc": "Notifier les équipes des changements législatifs impactant l'activité."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Contract Reviewer",
+        "code": "JUR-07-01",
+        "icon": "📄"
+      },
+      {
+        "num": "02",
+        "name": "Legal Research",
+        "code": "JUR-07-02",
+        "icon": "🔍"
+      },
+      {
+        "num": "03",
+        "name": "Compliance Assistant",
+        "code": "JUR-07-03",
+        "icon": "⚖️"
+      },
+      {
+        "num": "04",
+        "name": "Document Generator",
+        "code": "JUR-07-04",
+        "icon": "📝"
+      }
+    ]
+  },
+  "LOG-11": {
+    "heroText": "Optimisez votre chaîne logistique avec des suggestions ciblées pour chaque agent. Approvisionnements, suivi des expéditions, gestion des stocks et optimisation des itinéraires.",
+    "impCards": [
+      {
+        "icon": "📦",
+        "title": "Approvisionnement prédictif",
+        "desc": "Anticiper les besoins en matières premières avec des modèles de prévision avancés."
+      },
+      {
+        "icon": "📊",
+        "title": "Gestion intelligente des stocks",
+        "desc": "Optimiser les niveaux de stock avec un système de réapprovisionnement dynamique."
+      },
+      {
+        "icon": "🗺️",
+        "title": "Optimisation des itinéraires",
+        "desc": "Intégrer les données de trafic en temps réel pour des livraisons plus rapides."
+      },
+      {
+        "icon": "🏭",
+        "title": "Automatisation des entrepôts",
+        "desc": "Coordonner les robots de préparation avec des algorithmes d'optimisation."
+      },
+      {
+        "icon": "📡",
+        "title": "Suivi des expéditions en temps réel",
+        "desc": "Notifier les clients et les équipes des retards et des mises à jour."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Procurement Assistant",
+        "code": "LOG-11-01",
+        "icon": "📦"
+      },
+      {
+        "num": "02",
+        "name": "Inventory Manager",
+        "code": "LOG-11-02",
+        "icon": "📊"
+      },
+      {
+        "num": "03",
+        "name": "Route Optimizer",
+        "code": "LOG-11-03",
+        "icon": "🗺️"
+      },
+      {
+        "num": "04",
+        "name": "Warehouse Assistant",
+        "code": "LOG-11-04",
+        "icon": "🏭"
+      },
+      {
+        "num": "05",
+        "name": "Shipment Tracker",
+        "code": "LOG-11-05",
+        "icon": "📡"
+      }
+    ]
+  },
+  "MKT-10": {
+    "heroText": "Automatisez votre stratégie marketing avec des suggestions ciblées pour chaque agent. Création de contenu, référencement, campagnes publicitaires, réseaux sociaux et analyse des performances.",
+    "impCards": [
+      {
+        "icon": "✍️",
+        "title": "Création de contenu augmentée",
+        "desc": "Générer des articles, emails et landing pages avec un ton de marque cohérent."
+      },
+      {
+        "icon": "🔍",
+        "title": "SEO prédictif",
+        "desc": "Identifier les mots-clés à fort potentiel avant les concurrents."
+      },
+      {
+        "icon": "📱",
+        "title": "Social media intelligent",
+        "desc": "Planifier et adapter le contenu en fonction des tendances et des audiences."
+      },
+      {
+        "icon": "📊",
+        "title": "Campagnes publicitaires optimisées",
+        "desc": "Ajuster automatiquement les enchères et le ciblage des annonces."
+      },
+      {
+        "icon": "📈",
+        "title": "Analyse marketing avancée",
+        "desc": "Fournir des rapports avec des recommandations actionnables."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Content Writer",
+        "code": "MKT-10-01",
+        "icon": "✍️"
+      },
+      {
+        "num": "02",
+        "name": "SEO Specialist",
+        "code": "MKT-10-02",
+        "icon": "🔍"
+      },
+      {
+        "num": "03",
+        "name": "Social Media Manager",
+        "code": "MKT-10-03",
+        "icon": "📱"
+      },
+      {
+        "num": "04",
+        "name": "Ads Generator",
+        "code": "MKT-10-04",
+        "icon": "📊"
+      },
+      {
+        "num": "05",
+        "name": "Marketing Analyst",
+        "code": "MKT-10-05",
+        "icon": "📈"
+      }
+    ]
+  },
+  "RH-01": {
+    "heroText": "Automatisez le cycle de recrutement et de gestion RH avec des suggestions ciblées pour chaque agent. De la rédaction des offres à l'intégration des nouveaux employés.",
+    "impCards": [
+      {
+        "icon": "📝",
+        "title": "Rédaction d'offres optimisée",
+        "desc": "Générer des descriptions de poste inclusives et optimisées pour le référencement."
+      },
+      {
+        "icon": "🔍",
+        "title": "Screening intelligent des CV",
+        "desc": "Utiliser le NLP pour identifier les compétences clés et les soft skills."
+      },
+      {
+        "icon": "🎤",
+        "title": "Entretiens automatisés",
+        "desc": "Mener des entretiens vidéo asynchrones avec analyse des réponses."
+      },
+      {
+        "icon": "📋",
+        "title": "Gestion administrative RH",
+        "desc": "Automatiser les tâches administratives et les demandes des employés."
+      },
+      {
+        "icon": "🚀",
+        "title": "Onboarding personnalisé",
+        "desc": "Créer des parcours d'intégration adaptés à chaque nouveau collaborateur."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "AI Recruiter",
+        "code": "RH-01-01",
+        "icon": "📝"
+      },
+      {
+        "num": "02",
+        "name": "CV Screening",
+        "code": "RH-01-02",
+        "icon": "🔍"
+      },
+      {
+        "num": "03",
+        "name": "AI Interviewer",
+        "code": "RH-01-03",
+        "icon": "🎤"
+      },
+      {
+        "num": "04",
+        "name": "HR Assistant",
+        "code": "RH-01-04",
+        "icon": "📋"
+      },
+      {
+        "num": "05",
+        "name": "Onboarding Assistant",
+        "code": "RH-01-05",
+        "icon": "🚀"
+      }
+    ]
+  },
+  "SAN-12": {
+    "heroText": "Améliorez les services de santé avec des suggestions ciblées pour chaque agent. Gestion des rendez-vous, documentation clinique, information des patients et analyse médicale.",
+    "impCards": [
+      {
+        "icon": "🩺",
+        "title": "Assistant médical avancé",
+        "desc": "Intégrer un NLP médical pour comprendre les symptômes et recommander des actions."
+      },
+      {
+        "icon": "📅",
+        "title": "Planification intelligente",
+        "desc": "Optimiser les rendez-vous avec des algorithmes de planification adaptative."
+      },
+      {
+        "icon": "📋",
+        "title": "Documentation clinique automatique",
+        "desc": "Générer des comptes rendus médicaux structurés à partir de notes dictées."
+      },
+      {
+        "icon": "💬",
+        "title": "Support patient 24/7",
+        "desc": "Répondre aux questions des patients avec un chatbot médical certifié."
+      },
+      {
+        "icon": "🔬",
+        "title": "Recherche médicale assistée",
+        "desc": "Analyser automatiquement les publications scientifiques pour des recommandations."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Medical Assistant",
+        "code": "SAN-12-01",
+        "icon": "🩺"
+      },
+      {
+        "num": "02",
+        "name": "Appointment Scheduler",
+        "code": "SAN-12-02",
+        "icon": "📅"
+      },
+      {
+        "num": "03",
+        "name": "Clinical Documentation",
+        "code": "SAN-12-03",
+        "icon": "📋"
+      },
+      {
+        "num": "04",
+        "name": "Patient Support",
+        "code": "SAN-12-04",
+        "icon": "💬"
+      },
+      {
+        "num": "05",
+        "name": "Medical Research",
+        "code": "SAN-12-05",
+        "icon": "🔬"
+      }
+    ]
+  },
+  "VNT-02": {
+    "heroText": "Développez votre chiffre d'affaires avec des suggestions ciblées pour chaque agent. Prospection, qualification, propositions commerciales et suivi client.",
+    "impCards": [
+      {
+        "icon": "🎯",
+        "title": "Prospection intelligente",
+        "desc": "Utiliser le ML pour identifier les prospects les plus qualifiés automatiquement."
+      },
+      {
+        "icon": "📧",
+        "title": "Personnalisation des emails",
+        "desc": "Générer des emails hyper-personnalisés avec les données du prospect."
+      },
+      {
+        "icon": "📊",
+        "title": "Analyse CRM prédictive",
+        "desc": "Prévoir les deals à risque et recommander des actions correctives."
+      },
+      {
+        "icon": "📄",
+        "title": "Propositions dynamiques",
+        "desc": "Adapter automatiquement les propositions en fonction du profil client."
+      },
+      {
+        "icon": "🤝",
+        "title": "Assistant de réunion",
+        "desc": "Prendre des notes et générer des comptes rendus de réunion structurés."
+      }
+    ],
+    "agents": [
+      {
+        "num": "01",
+        "name": "Lead Generation",
+        "code": "VNT-02-01",
+        "icon": "🎯"
+      },
+      {
+        "num": "02",
+        "name": "AI SDR",
+        "code": "VNT-02-02",
+        "icon": "📧"
+      },
+      {
+        "num": "03",
+        "name": "CRM Copilot",
+        "code": "VNT-02-03",
+        "icon": "📊"
+      },
+      {
+        "num": "04",
+        "name": "Proposal Generator",
+        "code": "VNT-02-04",
+        "icon": "📄"
+      },
+      {
+        "num": "05",
+        "name": "Meeting Assistant",
+        "code": "VNT-02-05",
+        "icon": "🤝"
+      }
+    ]
+  }
+}

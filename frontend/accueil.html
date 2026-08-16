@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Répertoire des Équipes IA — Accueil</title>
+<meta name="description" content="Un répertoire de 12 équipes d'agents IA spécialisés, prêtes à tester et à déployer pour chaque fonction de l'entreprise.">
+<!-- Remplacez https://votre-domaine.com par le domaine réel une fois en production -->
+<link rel="canonical" href="https://votre-domaine.com/accueil.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Répertoire des Équipes IA">
+<meta property="og:description" content="Un répertoire de 12 équipes d'agents IA spécialisés, prêtes à tester et à déployer pour chaque fonction de l'entreprise.">
+<meta property="og:url" content="https://votre-domaine.com/accueil.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Répertoire des Équipes IA">
+<meta name="twitter:description" content="Un répertoire de 12 équipes d'agents IA spécialisés, prêtes à tester et à déployer pour chaque fonction de l'entreprise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <section class="hero-page wrap">
+    <div class="eyebrow">Répertoire — édition 2026</div>
+    <h1>Une équipe d'agents IA<br><span>pour chaque fonction</span> de l'entreprise.</h1>
+    <p class="lead">Chaque équipe est une chaîne d'agents spécialisés qui se relaient sur une même mission du premier contact jusqu'au résultat final. Parcourez, ouvrez un dossier, composez la vôtre.</p>
+    <div class="hero-actions">
+      <a href="/repertoire.html" class="btn btn-primary">Explorer les équipes</a>
+      <a href="/paiement.html" class="btn btn-ghost">Voir les tarifs</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b id="statTeams">12</b><span>ÉQUIPES</span></div>
+      <div class="stat"><b id="statAgents">54</b><span>AGENTS</span></div>
+      <div class="stat"><b>4</b><span>DOMAINES</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Comment ça marche</h2>
+      <p>Trois étapes pour mettre une équipe d'agents IA au travail.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">🔍</div>
+        <h3>1. Parcourez le répertoire</h3>
+        <p>Filtrez par domaine (interne, client, réglementé, logistique) et trouvez l'équipe adaptée à votre besoin.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🧩</div>
+        <h3>2. Ouvrez une fiche équipe</h3>
+        <p>Chaque équipe détaille sa chaîne d'agents et leur rôle précis dans la mission.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🚀</div>
+        <h3>3. Testez et abonnez-vous</h3>
+        <p>Testez un agent en direct, créez un compte puis choisissez un abonnement adapté à votre volume.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Prêt à commencer ?</h2>
+      <p>Créez un compte gratuitement et explorez le répertoire complet des équipes.</p>
+    </div>
+    <div class="hero-actions">
+      <a href="/signup.html" class="btn btn-primary">Créer un compte</a>
+      <a href="/contact.html" class="btn btn-ghost">Nous contacter</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="/assets/app.js"></script>
+<script>
+  renderNavbar('accueil');
+
+  // Rafraîchit les compteurs depuis l'API si disponible
+  apiFetch('/api/teams').then(teams => {
+    document.getElementById('statTeams').textContent = teams.length;
+    document.getElementById('statAgents').textContent = teams.reduce((n,t)=>n+t.agents.length,0);
+  }).catch(()=>{ /* garde les valeurs par défaut si le backend est injoignable */ });
+</script>
+</body>
+</html>

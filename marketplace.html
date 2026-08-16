@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Répertoire des Équipes IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1320;
+    --surface:#161B2C;
+    --surface-2:#1E2438;
+    --accent:#E8A33D;
+    --accent-soft:rgba(232,163,61,0.14);
+    --secondary:#5B8C7B;
+    --secondary-soft:rgba(91,140,123,0.16);
+    --text:#EDEEF2;
+    --text-muted:#8B92A8;
+    --border:rgba(255,255,255,0.08);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 28px 100px;}
+
+  /* HERO */
+  .hero{position:relative;padding-bottom:48px;border-bottom:1px solid var(--border);margin-bottom:48px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);}
+  h1{font-family:'Archivo Expanded',sans-serif;font-weight:800;font-size:clamp(34px,5.5vw,58px);line-height:1.03;margin:0 0 22px;letter-spacing:-.01em;}
+  h1 span{color:var(--accent);}
+  .hero p{max-width:620px;color:var(--text-muted);font-size:16.5px;line-height:1.65;margin:0 0 30px;}
+  .stat-row{display:flex;gap:36px;flex-wrap:wrap;}
+  .stat b{font-family:'Archivo Expanded',sans-serif;font-size:26px;display:block;color:var(--text);}
+  .stat span{font-size:12.5px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;}
+
+  /* CONTROLS */
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:34px;}
+  .search-box{position:relative;flex:1;min-width:240px;max-width:420px;}
+  .search-box input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px 12px 40px;color:var(--text);font-family:'Inter',sans-serif;font-size:14.5px;outline:none;transition:border-color .15s;}
+  .search-box input:focus{border-color:var(--accent);}
+  .search-box input::placeholder{color:var(--text-muted);}
+  .search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--text-muted);}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .chip:hover{border-color:var(--accent);color:var(--text);}
+  .chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0;overflow:hidden;transition:border-color .18s, transform .18s;}
+  .card:hover{border-color:rgba(232,163,61,0.35);}
+  .card-head{padding:22px 22px 18px;cursor:pointer;}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+  .icon-code{display:flex;align-items:center;gap:10px;}
+  .icon{font-size:22px;width:40px;height:40px;background:var(--surface-2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .code{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-muted);letter-spacing:.06em;}
+  .count-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--secondary);background:var(--secondary-soft);padding:4px 9px;border-radius:6px;white-space:nowrap;height:fit-content;}
+  .card h3{font-family:'Archivo Expanded',sans-serif;font-size:19px;margin:0 0 9px;font-weight:700;letter-spacing:-.01em;}
+  .card p{font-size:13.6px;line-height:1.55;color:var(--text-muted);margin:0;}
+  .toggle-row{display:flex;align-items:center;gap:7px;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--accent);letter-spacing:.03em;}
+  .toggle-row svg{width:11px;height:11px;stroke:var(--accent);transition:transform .2s;}
+  .card.open .toggle-row svg{transform:rotate(180deg);}
+
+  .chain{max-height:0;overflow:hidden;transition:max-height .28s ease;}
+  .card.open .chain{max-height:600px;}
+  .chain-inner{padding:4px 22px 24px;border-top:1px solid var(--border);margin-top:2px;}
+  .chain-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin:16px 0 14px;}
+  .pipeline{list-style:none;margin:0;padding:0;}
+  .pipeline li{display:flex;align-items:flex-start;gap:12px;position:relative;padding-bottom:16px;}
+  .pipeline li:last-child{padding-bottom:0;}
+  .pipeline li::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:1px;background:var(--border);}
+  .pipeline li:last-child::before{display:none;}
+  .num{width:23px;height:23px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--accent);flex-shrink:0;z-index:1;}
+  .pipeline span{font-size:13.6px;padding-top:2px;color:var(--text);}
+
+  .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;font-size:13px;}
+
+  footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--border);color:var(--text-muted);font-size:12.5px;font-family:'IBM Plex Mono',monospace;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:560px){
+    .wrap{padding:40px 18px 70px;}
+    .stat-row{gap:24px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Répertoire — édition 2026</div>
+    <h1>Une équipe d'agents IA<br><span>pour chaque fonction</span> de l'entreprise.</h1>
+    <p>Douze dossiers, douze équipes. Chaque équipe est une chaîne d'agents spécialisés qui se relaient sur une même mission — du premier contact jusqu'au résultat final. Parcourez, ouvrez un dossier, composez la vôtre.</p>
+    <div class="stat-row">
+      <div class="stat"><b>12</b><span>ÉQUIPES</span></div>
+      <div class="stat"><b>54</b><span>AGENTS</span></div>
+      <div class="stat"><b>4</b><span>DOMAINES</span></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search" type="text" placeholder="Rechercher une équipe ou un agent…" oninput="render()">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span>RÉPERTOIRE D'AGENTS IA</span>
+    <span id="footcount">12 dossiers affichés</span>
+  </footer>
+</div>
+
+<script>
+const TEAMS = [
+  {code:"RH-01", icon:"👥", name:"AI HR Team", domain:"interne",
+   desc:"Automatisez l'ensemble du cycle de recrutement et de gestion RH grâce à une équipe d'agents IA collaboratifs. De la rédaction des offres d'emploi à la sélection des candidats, en passant par les entretiens, l'intégration des nouveaux employés et l'assistance RH quotidienne, cette équipe réduit les tâches administratives et accélère les recrutements tout en améliorant l'expérience des collaborateurs.",
+   agents:["AI Recruiter","CV Screening Agent","AI Interviewer","HR Assistant","Onboarding Assistant"]},
+  {code:"VNT-02", icon:"💼", name:"AI Sales Team", domain:"client",
+   desc:"Développez votre chiffre d'affaires grâce à une équipe d'agents spécialisés dans la prospection, la qualification des prospects, la génération de propositions commerciales et le suivi client. Les agents collaborent pour identifier les meilleures opportunités, automatiser les relances et aider vos commerciaux à conclure davantage de ventes.",
+   agents:["Lead Generation Agent","AI SDR","CRM Copilot","Proposal Generator","Meeting Assistant"]},
+  {code:"FIN-03", icon:"💰", name:"AI Finance Team", domain:"interne",
+   desc:"Optimisez vos opérations financières avec une équipe IA capable de traiter les factures, analyser les dépenses, prévoir les budgets, générer des rapports financiers et suivre les indicateurs clés. Les agents travaillent ensemble pour fournir une vision financière en temps réel et améliorer la prise de décision.",
+   agents:["Invoice Processing Agent","Financial Analyst","Budget Forecast Agent","Reporting Assistant"]},
+  {code:"CSM-04", icon:"🤝", name:"AI Customer Success Team", domain:"client",
+   desc:"Améliorez la satisfaction de vos clients grâce à une équipe IA qui répond aux demandes, classe automatiquement les tickets, recherche les réponses dans votre base de connaissances et analyse le niveau de satisfaction. Les agents assurent une assistance rapide, cohérente et disponible 24h/24.",
+   agents:["Customer Support Agent","Knowledge Base Assistant","Ticket Routing Agent","Customer Satisfaction Analyst"]},
+  {code:"DTA-05", icon:"📊", name:"AI Data Team", domain:"interne",
+   desc:"Transformez vos données en informations exploitables grâce à une équipe IA spécialisée dans la préparation, l'analyse et la visualisation des données. Les agents automatisent les requêtes SQL, construisent des tableaux de bord interactifs et génèrent des analyses pour accélérer les décisions stratégiques.",
+   agents:["Data Engineer","SQL Assistant","BI Analyst","Dashboard Builder"]},
+  {code:"DEV-06", icon:"💻", name:"AI Software Team", domain:"interne",
+   desc:"Accélérez le développement logiciel grâce à une équipe d'agents IA couvrant tout le cycle de vie d'un projet. De la définition des besoins à l'écriture du code, aux tests, aux revues et au déploiement, cette équipe aide les développeurs à livrer des applications plus rapidement et avec une meilleure qualité.",
+   agents:["Product Manager","Software Engineer","Code Reviewer","QA Tester","DevOps Engineer"]},
+  {code:"JUR-07", icon:"⚖️", name:"AI Legal Team", domain:"interne",
+   desc:"Simplifiez les activités juridiques avec une équipe d'agents capables d'analyser des contrats, d'effectuer des recherches réglementaires, de vérifier la conformité et de générer des documents juridiques. Les entreprises gagnent du temps tout en réduisant les risques liés aux erreurs de conformité.",
+   agents:["Contract Reviewer","Legal Research Agent","Compliance Assistant","Legal Document Generator"]},
+  {code:"ASR-08", icon:"🛡️", name:"AI Insurance Team", domain:"reglemente",
+   desc:"Digitalisez les opérations d'assurance avec une équipe IA dédiée à la gestion des contrats, des sinistres, de l'évaluation des risques et du support client. Les agents collaborent pour accélérer le traitement des dossiers et améliorer la qualité du service.",
+   agents:["Claims Assistant","Insurance Advisor","Underwriting Assistant","Risk Assessment Agent","Customer Support Agent"]},
+  {code:"BNQ-09", icon:"🏦", name:"AI Banking Team", domain:"reglemente",
+   desc:"Modernisez les services bancaires avec une équipe IA spécialisée dans l'accompagnement client, l'analyse des demandes de crédit, la conformité réglementaire et l'assistance aux conseillers. Les agents offrent des réponses rapides et facilitent les opérations bancaires quotidiennes.",
+   agents:["Banking Assistant","Loan Advisor","KYC Assistant","Compliance Assistant","Customer Support Agent"]},
+  {code:"MKT-10", icon:"📢", name:"AI Marketing Team", domain:"client",
+   desc:"Automatisez votre stratégie marketing grâce à une équipe IA capable de créer du contenu, optimiser le référencement, gérer les campagnes publicitaires, planifier les publications sur les réseaux sociaux et analyser les performances. Une solution idéale pour augmenter votre visibilité et générer davantage de prospects.",
+   agents:["Content Writer","SEO Specialist","Social Media Manager","Ads Generator","Marketing Analyst"]},
+  {code:"LOG-11", icon:"🚚", name:"AI Supply Chain Team", domain:"logistique",
+   desc:"Optimisez votre chaîne logistique grâce à une équipe IA qui planifie les approvisionnements, suit les expéditions, gère les stocks et optimise les itinéraires. Les agents collaborent pour réduire les coûts et améliorer les délais de livraison.",
+   agents:["Procurement Assistant","Inventory Manager","Route Optimizer","Warehouse Assistant","Shipment Tracker"]},
+  {code:"SAN-12", icon:"🏥", name:"AI Healthcare Team", domain:"reglemente",
+   desc:"Améliorez les services de santé grâce à une équipe IA qui assiste les professionnels dans la gestion des rendez-vous, la documentation clinique, l'information des patients et l'analyse médicale. Les agents réduisent les tâches administratives et permettent au personnel soignant de se concentrer sur les patients.",
+   agents:["Medical Assistant","Appointment Scheduler","Clinical Documentation Agent","Patient Support Agent","Medical Research Assistant"]},
+];
+
+const DOMAINS = {
+  toutes:"Toutes",
+  interne:"Opérations internes",
+  client:"Client & croissance",
+  reglemente:"Secteurs réglementés",
+  logistique:"Logistique"
+};
+
+let activeDomain = "toutes";
+let openCards = new Set();
+
+function renderChips(){
+  const el = document.getElementById('chips');
+  el.innerHTML = Object.entries(DOMAINS).map(([key,label])=>
+    `<div class="chip ${activeDomain===key?'active':''}" onclick="setDomain('${key}')">${label}</div>`
+  ).join('');
+}
+
+function setDomain(key){ activeDomain = key; render(); }
+
+function toggleCard(code){
+  if(openCards.has(code)) openCards.delete(code); else openCards.add(code);
+  render();
+}
+
+function render(){
+  renderChips();
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const filtered = TEAMS.filter(t=>{
+    const matchesDomain = activeDomain==='toutes' || t.domain===activeDomain;
+    const haystack = (t.name+' '+t.desc+' '+t.agents.join(' ')).toLowerCase();
+    const matchesSearch = !q || haystack.includes(q);
+    return matchesDomain && matchesSearch;
+  });
+
+  const grid = document.getElementById('grid');
+  if(filtered.length===0){
+    grid.innerHTML = `<div class="empty">Aucun dossier ne correspond à cette recherche.</div>`;
+  } else {
+    grid.innerHTML = filtered.map(t=>{
+      const open = openCards.has(t.code);
+      return `
+      <div class="card ${open?'open':''}">
+        <div class="card-head" onclick="toggleCard('${t.code}')">
+          <div class="card-top">
+            <div class="icon-code">
+              <div class="icon">${t.icon}</div>
+              <div class="code">${t.code}</div>
+            </div>
+            <div class="count-badge">${t.agents.length} agents</div>
+          </div>
+          <h3>${t.name}</h3>
+          <p>${t.desc}</p>
+          <div class="toggle-row">
+            VOIR LA CHAÎNE D'AGENTS
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="chain">
+          <div class="chain-inner">
+            <div class="chain-label">Séquence de la mission</div>
+            <ul class="pipeline">
+              ${t.agents.map((a,i)=>`<li><div class="num">${String(i+1).padStart(2,'0')}</div><span>${a}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('footcount').textContent = `${filtered.length} dossier${filtered.length>1?'s':''} affiché${filtered.length>1?'s':''}`;
+}
+
+render();
+</script>
+</body>
+</html>
